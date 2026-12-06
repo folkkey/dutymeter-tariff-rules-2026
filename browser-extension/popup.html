@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DutyMeter Quick Checker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="DutyMeter" class="brand-icon" width="22" height="22">
+        <div class="brand-text">
+          <span class="brand-name">DutyMeter</span>
+          <span class="brand-sub">2026–2027 Landed Cost</span>
+        </div>
+      </div>
+      <div class="fx-bar">
+        <span id="fxStatus" class="fx-badge" title="ECB reference FX status">FX: Offline</span>
+        <button id="refreshFxBtn" type="button" class="icon-btn" title="Refresh live ECB FX rates" aria-label="Refresh live FX rates">↻</button>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Rule date presets">
+      <div class="preset-grid" id="presetGrid" role="group" aria-label="Effective rule date"></div>
+    </section>
+
+    <form id="calcForm" class="form" novalidate>
+      <div class="row-2">
+        <label class="field">
+          <span class="field-label">Origin</span>
+          <select id="originCountry">
+            <option value="CN" selected>China (CN)</option>
+            <option value="HK">Hong Kong (HK)</option>
+            <option value="VN">Vietnam (VN)</option>
+            <option value="US">United States (US)</option>
+            <option value="GB">United Kingdom (GB)</option>
+            <option value="DE">Germany (EU)</option>
+            <option value="JP">Japan (JP)</option>
+            <option value="MX">Mexico (MX)</option>
+            <option value="IN">India (IN)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Destination</span>
+          <select id="destinationCountry">
+            <option value="DE" selected>Germany (DE · 19% VAT)</option>
+            <option value="FR">France (FR · 20% VAT)</option>
+            <option value="NL">Netherlands (NL · 21% VAT)</option>
+            <option value="ES">Spain (ES · 21% VAT)</option>
+            <option value="IT">Italy (IT · 22% VAT)</option>
+            <option value="US">United States (US · Sec 321)</option>
+            <option value="JP">Japan (JP · 10% JCT)</option>
+            <option value="GB">United Kingdom (UK · 20%)</option>
+            <option value="CA">Canada (CA · 5% GST)</option>
+            <option value="AU">Australia (AU · 10% GST)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field-label">Product Category (HS Prefix &amp; MFN)</span>
+        <select id="categoryId"></select>
+      </label>
+
+      <div class="row-3">
+        <label class="field">
+          <span class="field-label">Item Price</span>
+          <input id="itemPrice" type="number" min="0" step="0.01" value="45" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Currency</span>
+          <select id="currency">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="JPY">JPY (¥)</option>
+            <option value="CAD">CAD (CA$)</option>
+            <option value="AUD">AUD (A$)</option>
+            <option value="CNY">CNY (CN¥)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Shipping</span>
+          <input id="shippingCost" type="number" min="0" step="0.01" value="10" inputmode="decimal">
+        </label>
+      </div>
+
+      <!-- EU-specific options -->
+      <div id="euOptions" class="row-2 context-row">
+        <label class="field">
+          <span class="field-label">Distinct HS Lines</span>
+          <input id="distinctItemLines" type="number" min="1" max="50" step="1" value="1" inputmode="numeric">
+        </label>
+
+        <label class="field">
+          <span class="field-label">EU Fulfillment</span>
+          <select id="euWarehouseDispatched">
+            <option value="false" selected>Direct Non-EU (€2 UHF)</option>
+            <option value="true">EU 3PL Warehouse (€0.50)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- US-specific options -->
+      <div id="usOptions" class="row-2 context-row hidden">
+        <label class="field">
+          <span class="field-label">US Entry Channel</span>
+          <select id="usShippingChannel">
+            <option value="EXPRESS_COURIER" selected>Express ($2.62 MPF)</option>
+            <option value="POSTAL">Postal ($7.20 Fee)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Sec 301 / Add'l Tariff %</span>
+          <input id="additionalTariffPct" type="number" min="0" max="300" step="0.5" value="7.5" inputmode="decimal">
+        </label>
+      </div>
+
+      <!-- Japan-specific options -->
+      <div id="jpOptions" class="row-1 context-row hidden">
+        <label class="field">
+          <span class="field-label">Japan Valuation Mode (¥10,000 Rule)</span>
+          <select id="jpImportMode">
+            <option value="PERSONAL" selected>Personal Import (60% Retail, Excl. Shipping)</option>
+            <option value="B2C_COMMERCIAL">B2C Commercial (100% CIF)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Canada-specific options -->
+      <div id="caOptions" class="row-1 context-row hidden">
+        <label class="field">
+          <span class="field-label">Canada Channel (CIRO Thresholds)</span>
+          <select id="caShippingChannel">
+            <option value="EXPRESS_COURIER" selected>Express Courier (US/MX: CA$40 tax / CA$150 duty)</option>
+            <option value="POSTAL">Postal (General CA$20 threshold)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label class="field">
+          <span class="field-label">Target Gross Margin %</span>
+          <input id="targetMarginPct" type="number" min="0" max="95" step="1" value="50" inputmode="decimal">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Unit COGS (optional)</span>
+          <input id="unitCogs" type="number" min="0" step="0.01" placeholder="Uses landed cost" inputmode="decimal">
+        </label>
+      </div>
+    </form>
+
+    <section class="results" id="resultsCard" aria-live="polite">
+      <div class="hero">
+        <div>
+          <div class="hero-label">Total Landed Cost</div>
+          <div class="hero-value" id="totalLandedDest">—</div>
+          <div class="hero-sub" id="totalLandedAlt"></div>
+        </div>
+        <div class="hero-right">
+          <span class="burden-pill" id="taxBurdenPill">0% Tax/Fee</span>
+          <span class="status-pill" id="deMinimisPill">Dutiable</span>
+        </div>
+      </div>
+
+      <div class="ddp-strip" id="ddpStrip">
+        <div class="ddp-label">
+          <span>Recommended DDP Retail</span>
+          <span class="ddp-meta" id="ddpMeta">at 50% margin</span>
+        </div>
+        <div class="ddp-value" id="ddpPrice">—</div>
+      </div>
+
+      <div class="breakdown" id="breakdownList"></div>
+
+      <div class="rule-note" id="ruleSummary"></div>
+      <div class="warnings" id="warningsBox"></div>
+    </section>
+
+    <footer class="footer">
+      <a
+        class="footer-link"
+        href="https://dutymeter.com/bulk-csv/?utm_source=browser_ext"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Bulk CSV (10–10,000 SKUs)</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a
+        class="footer-link"
+        href="https://dutymeter.com/eu-warehouse-breakeven/?utm_source=browser_ext"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>EU Warehouse Break-Even</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "@dutymeter/browser-ext",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Manifest V3 browser extension for DutyMeter 2026–2027 landed cost calculations.",
+  "license": "MIT",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "test": "node --test test/calculator.test.mjs",
+    "package": "./package-ext.sh"
+  }
+}

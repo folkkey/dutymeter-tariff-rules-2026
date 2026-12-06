@@ -1,0 +1,13 @@
+{
+  "source": "https://dutymeter.com/rules-2026-2027/",
+  "updatedAt": "2026-12-06",
+  "milestones": [
+    { "date": "2025-05-02", "jurisdiction": "US", "instrument": "Executive Order 14256", "summary": "Revoked Section 321 $800 de minimis exemption for CN/HK origin goods." },
+    { "date": "2025-08-29", "jurisdiction": "US", "instrument": "Executive Order 14324", "summary": "Global suspension of Section 321 de minimis; informal MPF ($2.62 courier / $7.20 postal) applies on FOB valuation." },
+    { "date": "2026-06-24", "jurisdiction": "US", "instrument": "CBP Interim Final Rule", "summary": "Indefinite continuation of global Section 321 suspension pending statutory repeal." },
+    { "date": "2026-07-01", "jurisdiction": "EU", "instrument": "EU Customs Reform Transitional Duty", "summary": "€3 flat customs duty per distinct HS line item on parcels with intrinsic value <= €150." },
+    { "date": "2026-11-01", "jurisdiction": "EU", "instrument": "EU Union Handling Fee (UHF)", "summary": "€2.00 Union Handling Fee per direct non-EU parcel vs €0.50 when dispatched from an EU 3PL warehouse (<= €150)." },
+    { "date": "2027-07-01", "jurisdiction": "US", "instrument": "Statutory Section 321 Repeal", "summary": "Permanent statutory elimination of Section 321 de minimis across all origins." },
+    { "date": "2028-07-01", "jurisdiction": "EU", "instrument": "EU Customs Reform Phase 2", "summary": "Removal of €150 IOSS ceiling and transition to full ad valorem MFN duty." }
+  ]
+}

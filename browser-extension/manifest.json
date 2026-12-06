@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "DutyMeter — Import Duty & DDP Calculator",
+  "short_name": "DutyMeter",
+  "version": "0.1.0",
+  "description": "Instant 2026-2027 landed cost, EU €3+€2 UHF, US Section 321, Japan 60%, UK/CA/AU duty, VAT/GST, and DDP margin calculator.",
+  "homepage_url": "https://dutymeter.com/",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "DutyMeter Quick Checker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://dutymeter.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "dutymeter-quick@dutymeter.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
