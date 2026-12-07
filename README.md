@@ -16,7 +16,7 @@ All web calculators and customs document tools run **100% client-side in browser
 - **[US Section 321 De Minimis Repeal Calculator](https://dutymeter.com/us-section-321-calculator/)** — Compare legacy `$800` Section 321 duty-free margin against 2026–2027 HTS MFN + Section 301 / IEEPA tariffs + `$2.62` automated informal MPF (`$7.20` postal fee).
 - **[Client-Side CSV Bulk SKU Simulator](https://dutymeter.com/bulk-csv/)** — Drop Shopify/supplier SKU CSV sheets (up to 10,000 rows) computed locally in under 2 seconds.
 - **[EU IOSS €3 + €2 UHF Comparator](https://dutymeter.com/ioss-calculator/)** & **[EU 3PL Warehouse Break-Even Tool](https://dutymeter.com/eu-warehouse-breakeven/)**
-- **[Shopify DDP Margin Calculator](https://dutymeter.com/shopify-ddp-margin/)** & **[HS Code Lookup](https://dutymeter.com/hs-code-lookup/)**
+- **[Shopify DDP Margin Calculator](https://dutymeter.com/shopify-ddp-margin/)** & **[HS Code Lookup](https://dutymeter.com/hs-lookup/)**
 - **[2026–2027 Landed-Cost Software Comparison](https://dutymeter.com/landed-cost-software-comparison/)** — Technical & pricing benchmark across enterprise cross-border DDP engines vs deterministic browser-local/CLI calculation.
 - **5-Language Corridor Guides & Playbooks (2,887 pages):** [EN](https://dutymeter.com/en/) · [DE](https://dutymeter.com/de/guides/) · [FR](https://dutymeter.com/fr/guides/) · [ES](https://dutymeter.com/es/guides/) · [JA](https://dutymeter.com/ja/guides/)
 
